@@ -47,6 +47,13 @@ public class Board {
         movedPieces.add(move.getPiece());
     }
 
+    void makeMove(Move move, PieceType promoteTo) {
+        board.remove(move.getFrom());
+        Piece promoted = new Piece(promoteTo, move.getPiece().getColor());
+        board.put(move.getTo(), promoted);
+        movedPieces.add(promoted);
+    }
+
     boolean hasMoved(Piece piece) {
         return movedPieces.contains(piece);
     }
